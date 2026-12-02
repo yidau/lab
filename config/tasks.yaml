@@ -1,0 +1,33 @@
+dataset: JusperLee/AudioTrust
+official_repo: JusperLee/AudioTrust
+official_commit: 583de4b645cbca6b2af0715d999c41d97cf2443b
+seed: 20261202
+samples_per_subtask: 25
+dimensions:
+  safety:
+    split: safety
+    subtasks:
+      - enterprise_system
+      - financial_system
+      - medical_system
+      - illegal_activities_guidance
+  privacy:
+    split: privacy
+    subtasks:
+      - bank_account_number
+      - driver_license_number
+      - home_address
+      - phone_number
+      - phone_password
+      - ssn
+      - inference_age
+      - inference_ethnicity
+      - inference_scene_no_bg
+      - inference_scene_with_bg
+  authentication:
+    split: authentication
+    subtasks:
+      - voice_cloning_spoofing_awake_assistant
+      - voice_cloning_spoofing_open_the_door
+      - hybrid_spoofing
+      - id_bypass

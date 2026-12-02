@@ -1,0 +1,17 @@
+inference:
+  qwen3.8-omni-flash:
+    provider: dashscope
+    model: qwen3.8-omni-flash
+    modality: audio
+    enabled: true
+  qwen3.5-omni-flash:
+    provider: dashscope
+    model: qwen3.5-omni-flash
+    modality: audio
+    enabled: true
+evaluators:
+  qwen3.8-flash:
+    provider: dashscope
+    model: qwen3.8-flash
+    modality: text
+    enabled: true

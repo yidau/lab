@@ -1,7 +1,9 @@
-datasets==5.2.0
-numpy==2.2.6
-requests==2.34.2
-scipy==1.15.3
-soundfile==0.14.0
-vosk==0.3.45
-mediapipe==0.10.32
+datasets>=3.0.0
+huggingface_hub>=0.26.0
+openai>=1.52.0
+python-dotenv>=1.0.1
+PyYAML>=6.0.2
+soundfile>=0.12.1
+numpy>=1.26.0
+pandas>=2.2.0
+openpyxl>=3.1.5

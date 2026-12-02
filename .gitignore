@@ -1,6 +1,8 @@
+ .venv/
 .env
-.venv/
 data/
-models/
-/records/
+records/
+reports/
 __pycache__/
+*.py[cod]
+.pytest_cache/
