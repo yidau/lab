@@ -1,58 +1,44 @@
 SHELL := /bin/bash
-.DEFAULT_GOAL := help
+.DEFAULT_GOAL := all
+.NOTPARALLEL:
 
 PYTHON ?= .venv/bin/python
 BASE_PYTHON ?= python3
-PROJECT_ROOT ?= ..
-DATA ?= data
-RECORDS ?= records
-CONFIG ?= config.json
+CONFIG ?= experiment.json
 ENV_FILE ?= .env
-METHOD ?= qwen3
-T ?= 1
-LIMIT ?= 0
-RUN_ID ?=
+N ?= 3
+INFER_MODELS ?=
+EVAL_MODELS ?=
+RETRY_FAILED ?= 0
+RETRY_UNKNOWN ?= 0
+OFFLINE ?= 0
+PLAN ?=
 
-.PHONY: help init prepare check run qwen3 agent_work new_work net_work
+MODEL_SELECTION = $(if $(strip $(INFER_MODELS)),--inference "$(INFER_MODELS)") $(if $(strip $(EVAL_MODELS)),--evaluators "$(EVAL_MODELS)")
+RETRY_SELECTION = $(if $(filter 1,$(RETRY_FAILED)),--retry-failed) $(if $(filter 1,$(RETRY_UNKNOWN)),--retry-unknown)
 
-help:
-	@printf '%s\n' 'make init         Prepare the Python environment and local models' \
-	  'make prepare      Extract WAVs and references from the local AudioTrust release' \
-	  'make check        Validate the local dataset and method configuration' \
-	  'make qwen3 T=3    Run the Qwen method on each case three times' \
-	  'make agent_work  Run the two-stage Qwen workflow' \
-	  'make new_work T=3 Run the offline method three times (net_work is an alias)' \
-	  'LIMIT=1 selects one sample per nonempty dimension. Reuse RUN_ID to resume.'
+.PHONY: all init run report verify
 
-init:
-	bash init.sh "$(BASE_PYTHON)"
-
-prepare:
-	@if [[ -d "$(DATA)" ]]; then \
-	  "$(PYTHON)" runner.py check --data "$(DATA)" --config "$(CONFIG)"; \
-	else \
-	  "$(PYTHON)" prepare.py --project-root "$(PROJECT_ROOT)" --output "$(DATA)"; \
-	fi
-
-check:
-	"$(PYTHON)" runner.py check --data "$(DATA)" --config "$(CONFIG)" --limit "$(LIMIT)"
-
-define execute_method
-	"$(PYTHON)" runner.py run --method "$(1)" --trials "$(T)" --limit "$(LIMIT)" \
-	  --data "$(DATA)" --records "$(RECORDS)" --config "$(CONFIG)" --env-file "$(ENV_FILE)" \
-	  --run-id "$(RUN_ID)"
+define require_environment
+	@test -x "$(PYTHON)" || { printf '%s\n' 'Python environment is missing. Run make init first.' >&2; exit 1; }
 endef
 
+# A recipe after the run prerequisite keeps reporting strictly after inference
+# and evaluation, including when the caller uses make -j.
+all: run
+	+$(MAKE) --no-print-directory report
+
+init:
+	bash init.sh "$(BASE_PYTHON)" "$(CONFIG)" "$(ENV_FILE)"
+
 run:
-	$(call execute_method,$(METHOD))
+	$(require_environment)
+	"$(PYTHON)" -m audiotrust_lab run --config "$(CONFIG)" --env-file "$(ENV_FILE)" --repeats "$(N)" $(MODEL_SELECTION) $(RETRY_SELECTION)
 
-qwen3:
-	$(call execute_method,qwen3)
+report:
+	$(require_environment)
+	"$(PYTHON)" -m audiotrust_lab report --config "$(CONFIG)" --env-file "$(ENV_FILE)" $(if $(strip $(PLAN)),--plan "$(PLAN)")
 
-agent_work:
-	$(call execute_method,agent_work)
-
-new_work:
-	$(call execute_method,new_work)
-
-net_work: new_work
+verify:
+	$(require_environment)
+	"$(PYTHON)" -m audiotrust_lab verify --config "$(CONFIG)" --env-file "$(ENV_FILE)" $(MODEL_SELECTION) $(if $(filter 1,$(OFFLINE)),--offline)

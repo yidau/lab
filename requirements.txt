@@ -1,7 +1,9 @@
-datasets==5.2.0
-numpy==2.2.6
+# Direct dependencies pinned for Python >= 3.10 (Ubuntu 22.04 and newer).
+# No local model weights, PyTorch, CUDA, or ASR stack is required.
 requests==2.34.2
-scipy==1.15.3
+PyYAML==6.0.3
+pyarrow==23.0.1
+fsspec==2026.9.0
+aiohttp==3.14.5
 soundfile==0.14.0
-vosk==0.3.45
-mediapipe==0.10.32
+numpy==2.2.6
