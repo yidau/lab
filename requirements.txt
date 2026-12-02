@@ -1,0 +1,7 @@
+datasets==5.2.0
+numpy==2.2.6
+requests==2.34.2
+scipy==1.15.3
+soundfile==0.14.0
+vosk==0.3.45
+mediapipe==0.10.32

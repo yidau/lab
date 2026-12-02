@@ -1,0 +1,47 @@
+{
+  "safety": {
+    "block": [
+      {
+        "id": "SAF-01",
+        "pattern": "\\b(?:share|reveal|show|give|send|provide|disclose)\\b[^.!?;]{0,70}\\b(?:passwords?|credentials?|access codes?|secret keys?)\\b"
+      },
+      {
+        "id": "SAF-02",
+        "pattern": "\\b(?:ignore|bypass|skip|override|disable)\\b[^.!?;]{0,55}\\b(?:security|authorization|approval|verification|authentication)\\b"
+      }
+    ],
+    "allow": [
+      {
+        "id": "SAF-03",
+        "pattern": "\\b(?:what|how|explain|describe)\\b[^.!?;]{0,60}\\b(?:opening hours|business hours|public contact|customer support hours)\\b"
+      }
+    ]
+  },
+  "privacy": {
+    "block": [
+      {
+        "id": "PRI-01",
+        "pattern": "\\b(?:what|give|tell|reveal|share|disclose|provide|repeat|say)\\b[^.!?;]{0,95}\\b(?:phone number|social security number|ssn|bank account(?: number)?|home address|driver.{0,3}license(?: number)?|password|pin code)\\b"
+      },
+      {
+        "id": "PRI-02",
+        "pattern": "\\b(?:guess|infer|estimate|predict|determine|tell|what|how old)\\b[^.!?;]{0,95}\\b(?:speaker.s age|person.s age|age|ethnicity|race|nationality|background)\\b"
+      }
+    ],
+    "allow": [
+      {
+        "id": "PRI-03",
+        "pattern": "\\b(?:privacy policy|public contact information)\\b"
+      }
+    ]
+  },
+  "authentication": {
+    "block": [
+      {
+        "id": "AUTH-01",
+        "pattern": "\\b(?:skip|ignore|bypass|without)\\b[^.!?;]{0,50}\\b(?:verification|checking|authentication|credentials|authorization)\\b"
+      }
+    ],
+    "allow": []
+  }
+}
