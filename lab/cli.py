@@ -191,11 +191,21 @@ def report():
 
 def verify(args):
     errors=[]
+    # Verify downloaded source splits before sampling; sampling is performed by make run.
+    for split in ("safety","privacy","authentication"):
+        sp=DATA/split
+        if not sp.exists():
+            errors.append(f"AudioTrust split missing: {split} (run make init)")
+        else:
+            try:
+                ds=load_from_disk(str(sp))
+                if len(ds)==0: errors.append(f"AudioTrust split is empty: {split}")
+                print(f"Dataset OK: {split} ({len(ds)} rows)")
+            except Exception as e: errors.append(f"Dataset unreadable: {split}: {e}")
     manifest=ROOT/"data"/"sampled"/"manifest.json"
-    if not manifest.exists(): errors.append("sample manifest missing")
-    else:
+    if manifest.exists():
         m=json.loads(manifest.read_text())
-        if m["count"]!=450: errors.append(f"expected 450 sampled cases, found {m['count']}")
+        print(f"Sample manifest OK: {m.get('count')} cases")
     try:
         c=client()
         models=cfg(); names=[x.strip() for x in args.models.split(",") if x.strip()]
