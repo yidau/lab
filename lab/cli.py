@@ -29,7 +29,7 @@ def jsonl(path, rows=None):
     path.parent.mkdir(parents=True,exist_ok=True)
     if rows is not None:
         with path.open("w",encoding="utf-8") as f:
-            for r in rows: f.write(json.dumps(r,ensure_ascii=False)+"\\n")
+            for r in rows: f.write(json.dumps(r,ensure_ascii=False)+"\n")
     if not path.exists(): return []
     return [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
 
